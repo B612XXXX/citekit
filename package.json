@@ -1,0 +1,38 @@
+{
+  "name": "citekit-ui",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Inline citations, source previews, and streaming Markdown for AI chat interfaces.",
+  "homepage": "https://b612xxxx.github.io/citekit/demo/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/B612XXXX/citekit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/B612XXXX/citekit/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./style.css": "./src/citekit.css",
+    "./browser.js": "./dist/citekit.browser.js"
+  },
+  "files": ["src", "dist", "demo", "README.zh-CN.md", "THIRD_PARTY_NOTICES.md"],
+  "keywords": ["citations", "rag", "ai-chat", "markdown", "source-preview"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "dompurify": "3.5.1",
+    "marked": "18.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "playwright": "^1.61.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

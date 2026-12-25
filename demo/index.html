@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try CiteKit's inline citations, source previews, and streaming Markdown.">
+<title>CiteKit Demo</title>
+<link rel="stylesheet" href="../src/citekit.css">
+<link rel="stylesheet" href="./demo.css">
+<header class="top">
+  <div class="shell top-inner">
+    <span class="wordmark"><span aria-hidden="true">[1]</span> CiteKit</span>
+    <nav aria-label="Demo links">
+      <a href="#integration">Integration example</a>
+      <a href="https://github.com/B612XXXX/citekit">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <h1>Inline citations for AI answers</h1>
+    <p>Show readers where an answer comes from. Hover over a citation for a preview, or open it to see links to the source material.</p>
+  </section>
+
+  <section class="demo" aria-labelledby="question">
+    <article class="reading">
+      <div class="question">
+        <h2 id="question">When was Ru porcelain firing recognized as national intangible heritage?</h2>
+      </div>
+      <div id="answer"></div>
+      <div class="actions">
+        <button type="button" id="replay">Replay streaming</button>
+        <span id="status" role="status"></span>
+      </div>
+    </article>
+    <aside class="references" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <div id="sources"></div>
+      <p class="source-note">Previews summarize the Chinese sources in English.</p>
+    </aside>
+  </section>
+
+  <section class="integration" id="integration" aria-labelledby="integration-title">
+    <h2 id="integration-title">Add it to your answer view</h2>
+    <pre><code>import { createCitations } from 'citekit-ui';
+import 'citekit-ui/style.css';
+
+const citations = createCitations(document.querySelector('#answer'));
+citations.render({
+  content: 'Ru porcelain firing was listed in 2011.[1]',
+  sources: [{ id: 1, title: 'State Council notice' }],
+});</code></pre>
+  </section>
+</main>
+<script src="../dist/citekit.browser.js"></script>
+<script src="./demo.js"></script>
+</html>

@@ -1,0 +1,131 @@
+:where(.citekit-answer, .citekit-sources, .citekit-preview) {
+  color-scheme: var(--citekit-color-scheme, light dark);
+  --ck-accent: var(--citekit-accent, light-dark(#3546a1, #b8c4ff));
+  --ck-tint: var(--citekit-tint, light-dark(#e9edff, #26315d));
+  --ck-surface: var(--citekit-surface, light-dark(#fff, #20232e));
+  --ck-text: var(--citekit-text, light-dark(#20253a, #f3f4fa));
+  --ck-muted: var(--citekit-muted, light-dark(#59627b, #b0b8d0));
+  --ck-rule: var(--citekit-rule, light-dark(#d9deee, #41475d));
+  --ck-focus: var(--citekit-focus, light-dark(#364cb5, #bbc7ff));
+  overflow-wrap: anywhere;
+}
+
+:where(.citekit-answer, .citekit-sources, .citekit-preview) :focus-visible {
+  outline: 2px solid var(--ck-focus);
+  outline-offset: 3px;
+}
+
+.citekit-marker {
+  margin-inline: .14em;
+  vertical-align: super;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+.citekit-marker > button {
+  color: var(--ck-accent);
+  background: var(--ck-tint);
+  border: 1px solid transparent;
+  border-radius: .33rem;
+  font: 650 .76rem/1.2 ui-monospace, monospace;
+  padding: .22rem .28rem;
+  cursor: pointer;
+}
+
+.citekit-marker > button:is(:hover, [aria-expanded='true']) {
+  border-color: var(--ck-accent);
+}
+
+.citekit-answer p:first-child { margin-block-start: 0; }
+.citekit-answer :is(p, ul, ol, pre, blockquote):last-child { margin-block-end: 0; }
+.citekit-answer a, .citekit-preview a, .citekit-sources a {
+  color: var(--ck-accent);
+  text-underline-offset: .18em;
+}
+
+.citekit-answer pre, .citekit-table {
+  overflow: auto;
+  max-inline-size: 100%;
+}
+
+.citekit-answer table {
+  width: max-content;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.citekit-answer :is(th, td) {
+  border: 1px solid var(--ck-rule);
+  padding: .4em .65em;
+}
+
+.citekit-preview {
+  position: fixed;
+  z-index: var(--citekit-z-index, 1000);
+  width: 22rem;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1.1rem;
+  border-radius: .85rem;
+  color: var(--ck-text);
+  background: var(--ck-surface);
+  box-shadow: 0 7px 36px light-dark(#232d6240, #000a);
+  font: .875rem/1.5 system-ui, sans-serif;
+}
+
+.citekit-preview [hidden], .citekit-preview[hidden] { display: none; }
+.citekit-preview > strong { display: block; font-size: 1rem; }
+.citekit-publisher { color: var(--ck-muted); margin: .2rem 0 0; }
+.citekit-excerpt {
+  margin: .8rem 0 0;
+  padding: .65rem .8rem;
+  border-radius: .45rem;
+  background: var(--ck-tint);
+  color: var(--ck-text);
+}
+
+.citekit-links {
+  display: grid;
+  gap: .45rem;
+  margin-block: .75rem .55rem;
+}
+
+.citekit-close {
+  padding: .35rem .55rem;
+  border: 1px solid var(--ck-rule);
+  border-radius: .35rem;
+  background: var(--ck-surface);
+  color: var(--ck-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.citekit-close:hover { background: var(--ck-tint); }
+
+.citekit-sources ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.citekit-sources li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: .7em;
+  padding-block: .85rem;
+  border-block-end: 1px solid var(--ck-rule);
+}
+
+.citekit-source-number {
+  color: var(--ck-accent);
+  font: 650 .85em/1.25 ui-monospace, monospace;
+}
+
+.citekit-source-publisher {
+  display: block;
+  color: var(--ck-muted);
+  font-size: .875em;
+  margin-block-start: .2em;
+}
