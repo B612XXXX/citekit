@@ -48,21 +48,7 @@ button { font: inherit; }
 
 .top a { font-size: .875rem; }
 .top nav { display: flex; flex-wrap: wrap; justify-content: end; gap: .3rem 1rem; }
-.intro { padding-block: clamp(2.25rem, 6vw, 4.8rem) 2.15rem; }
-.intro h1 {
-  font: 500 clamp(2.35rem, 6.5vw, 4.8rem)/1.05 Georgia, "Times New Roman", serif;
-  letter-spacing: -.038em;
-  max-width: 21ch;
-  margin: 0;
-  text-wrap: balance;
-}
-
-.intro p {
-  color: var(--secondary);
-  max-width: 58ch;
-  margin: 1.15rem 0 0;
-  font-size: clamp(1rem, 2vw, 1.125rem);
-}
+main.shell { padding-block-start: clamp(1.25rem, 3.5vw, 2.5rem); }
 
 .demo {
   display: grid;
@@ -79,7 +65,7 @@ button { font: inherit; }
   border-block-end: 1px solid var(--outline);
 }
 
-.question h2 {
+.question h1 {
   margin: 0;
   font-size: clamp(1.15rem, 2.3vw, 1.52rem);
   line-height: 1.32;
